@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Tasyakuran Khitanan</title>
+<meta name="description" content="Undangan digital tasyakuran khitanan">
+<meta property="og:title" content="Undangan Tasyakuran Khitanan">
+<meta property="og:description" content="Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i">
+<meta name="theme-color" content="#8fd3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1c2b4a;--langit:#8fd3ff;--langit2:#c9ecff;--kuning:#ffcf3f;--koral:#ff7b6b;--hijau:#4cc9a0;--putih:#fffdf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Nunito",sans-serif;color:var(--navy);background:var(--langit2);line-height:1.65;-webkit-font-smoothing:antialiased}
+  body:not(.terbuka){overflow:hidden;height:100vh}
+  .fredoka{font-family:"Fredoka",sans-serif}
+
+  /* ---------- Dekorasi ---------- */
+  .awan{position:absolute;width:120px;height:40px;background:#fff;border-radius:40px;opacity:.95}
+  .awan::before,.awan::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .awan::before{width:56px;height:56px;top:-28px;left:16px}
+  .awan::after{width:40px;height:40px;top:-18px;right:18px}
+  .melayang{animation:melayang 9s ease-in-out infinite}
+  @keyframes melayang{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}
+  .bintang{position:absolute;color:var(--kuning);animation:kelip 2.4s ease-in-out infinite}
+  @keyframes kelip{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(15deg)}}
+  .mentari{position:absolute;top:34px;right:30px;width:84px;height:84px;border-radius:50%;background:var(--kuning);
+    box-shadow:0 0 0 12px rgba(255,207,63,.35),0 0 0 26px rgba(255,207,63,.18);animation:denyut 4s ease-in-out infinite}
+  @keyframes denyut{50%{box-shadow:0 0 0 16px rgba(255,207,63,.35),0 0 0 34px rgba(255,207,63,.15)}}
+  .bukit{position:absolute;left:0;bottom:0;width:100%;height:120px}
+
+  /* ---------- Cover ---------- */
+  .cover{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,var(--langit),var(--langit2));display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;
+    transition:transform .9s cubic-bezier(.7,-0.3,.3,1)}
+  body.terbuka .cover{transform:translateY(-110%)}
+  .kartu{position:relative;z-index:2;width:min(350px,100%);background:var(--putih);border:3px solid var(--navy);border-radius:28px;box-shadow:8px 8px 0 var(--navy);padding:30px 24px;text-align:center}
+  .stiker{display:inline-block;background:var(--koral);color:#fff;font:600 .8rem "Fredoka",sans-serif;padding:5px 14px;border:2.5px solid var(--navy);border-radius:999px;transform:rotate(-3deg);letter-spacing:.05em}
+  .cover h1{font:700 3.6rem/1 "Fredoka",sans-serif;margin:14px 0 6px;color:var(--navy);text-shadow:3px 3px 0 var(--kuning)}
+  .kepada{margin-top:18px;font-size:.85rem;opacity:.75}
+  .nama-tamu{font:600 1.3rem "Fredoka",sans-serif;margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;background:var(--kuning);color:var(--navy);border:3px solid var(--navy);border-radius:16px;
+    box-shadow:4px 4px 0 var(--navy);font:600 .95rem "Fredoka",sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--navy)}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy)}
+  .btn-garis{background:#fff}
+  .btn-kecil{padding:7px 14px;font-size:.8rem;border-width:2.5px;box-shadow:3px 3px 0 var(--navy)}
+
+  /* ---------- Konten ---------- */
+  main{max-width:480px;margin:0 auto;background:var(--langit2);overflow:hidden;border-left:3px solid var(--navy);border-right:3px solid var(--navy)}
+  section{position:relative;padding:64px 24px;text-align:center}
+  .judul{display:inline-block;font:700 1.6rem "Fredoka",sans-serif;background:var(--putih);border:3px solid var(--navy);border-radius:16px;padding:4px 18px;box-shadow:4px 4px 0 var(--navy);transform:rotate(-1.5deg);margin-bottom:22px}
+  .kotak{background:var(--putih);border:3px solid var(--navy);border-radius:24px;box-shadow:6px 6px 0 var(--navy);padding:28px 22px}
+  .lead{font-size:.97rem}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--langit) 0%,var(--langit2) 80%);padding-bottom:140px}
+  .foto-wrap{width:200px;height:200px;margin:10px auto 18px;border-radius:50%;border:4px solid var(--navy);background:var(--kuning);box-shadow:6px 6px 0 var(--navy);overflow:hidden;position:relative;z-index:1}
+  .foto-wrap img{width:100%;height:100%;object-fit:cover}
+  .foto-wrap .inisial{display:flex;align-items:center;justify-content:center;height:100%;font:700 6rem "Fredoka",sans-serif;color:var(--navy)}
+  .foto-wrap.ada-foto .inisial{display:none}
+  .hero .nama{font:700 3rem/1.05 "Fredoka",sans-serif;text-shadow:3px 3px 0 var(--kuning);position:relative;z-index:1}
+  .pita{position:relative;z-index:1;display:inline-block;margin-top:16px;background:var(--hijau);color:#fff;border:3px solid var(--navy);padding:6px 20px;border-radius:12px;font:600 1rem "Fredoka",sans-serif}
+
+  .ortu{font:600 1.25rem "Fredoka",sans-serif}
+  .dan{display:inline-flex;width:34px;height:34px;margin:6px 0;border-radius:50%;background:var(--koral);color:#fff;border:2.5px solid var(--navy);align-items:center;justify-content:center;font:700 1rem "Fredoka",sans-serif}
+
+  .kuning{background:var(--kuning)}
+  .kutipan{font:500 1.15rem/1.6 "Fredoka",sans-serif}
+  .sumber{margin-top:12px;font-weight:700;font-size:.85rem}
+
+  .acara-item{background:var(--putih);border:3px solid var(--navy);border-radius:24px;box-shadow:6px 6px 0 var(--navy);padding:26px 20px;margin-top:22px;text-align:center}
+  .acara-judul{display:inline-block;font:600 1.1rem "Fredoka",sans-serif;background:var(--koral);color:#fff;border:2.5px solid var(--navy);border-radius:999px;padding:4px 16px;margin-bottom:14px}
+  .acara-tanggal{font:700 1.3rem "Fredoka",sans-serif}
+  .acara-jam{font-weight:700;color:#2a7dc0;margin-bottom:10px}
+  .acara-tempat{font-size:.92rem;margin-bottom:18px}
+
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 24px}
+  .countdown div{background:var(--putih);border:3px solid var(--navy);border-radius:18px;box-shadow:4px 4px 0 var(--navy);padding:12px 2px}
+  .countdown div:nth-child(1){background:var(--kuning)}.countdown div:nth-child(2){background:var(--hijau)}
+  .countdown div:nth-child(3){background:var(--koral);color:#fff}.countdown div:nth-child(4){background:#fff}
+  .countdown b{display:block;font:700 1.9rem/1.1 "Fredoka",sans-serif}
+  .countdown span{font-size:.72rem;font-weight:700}
+
+  form{text-align:left;display:grid;gap:14px}
+  label{font:600 .9rem "Fredoka",sans-serif}
+  input,select,textarea{width:100%;margin-top:4px;padding:11px 13px;border:2.5px solid var(--navy);border-radius:14px;background:#fff;font:inherit;font-family:"Nunito",sans-serif;font-size:.95rem;color:var(--navy)}
+  input:focus,select:focus,textarea:focus{outline:none;box-shadow:3px 3px 0 var(--kuning)}
+  textarea{min-height:90px;resize:vertical}
+
+  .rek-item{background:var(--putih);border:3px dashed var(--navy);border-radius:20px;padding:20px;margin-top:16px}
+  .rek-bank{font:700 1rem "Fredoka",sans-serif;color:#2a7dc0}
+  .rek-nomor{font:700 1.5rem "Fredoka",sans-serif;letter-spacing:.04em}
+  .rek-alamat{font-weight:700;line-height:1.5;margin:6px 0}
+  .rek-nama{font-size:.88rem;margin-bottom:10px}
+
+  footer{padding:28px 20px 90px;text-align:center;background:var(--navy);color:#fff;font:500 .85rem "Fredoka",sans-serif}
+
+  .musik{position:fixed;right:16px;bottom:16px;z-index:40;width:50px;height:50px;border-radius:50%;border:3px solid var(--navy);background:var(--kuning);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:3px 3px 0 var(--navy)}
+  .musik.main svg{animation:putar 3s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
+  body:not(.terbuka) .musik{display:none}
+
+  .reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.3,1.5,.5,1)}
+  .reveal.tampil{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bintang" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z" fill="currentColor" stroke="#1c2b4a" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="bukit" viewBox="0 0 480 120" preserveAspectRatio="none"><path d="M0 70 Q80 20 170 60 T340 50 T480 40 V120 H0z" fill="#7fd8b6" stroke="#1c2b4a" stroke-width="3"/><path d="M0 95 Q120 55 250 90 T480 80 V120 H0z" fill="#4cc9a0" stroke="#1c2b4a" stroke-width="3"/></symbol>
+</svg>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="mentari"></div>
+  <div class="awan melayang" style="top:12%;left:6%"></div>
+  <div class="awan melayang" style="top:80%;right:4%;transform:scale(.8);animation-delay:-4s"></div>
+  <svg class="bintang" style="top:22%;right:16%;width:26px;height:26px"><use href="#bintang"/></svg>
+  <svg class="bintang" style="bottom:24%;left:12%;width:20px;height:20px;animation-delay:-1s"><use href="#bintang"/></svg>
+  <svg class="bukit"><use href="#bukit"/></svg>
+  <div class="kartu">
+    <span class="stiker">Undangan Tasyakuran Khitanan</span>
+    <h1 data-field="namaPanggilan">Elvan</h1>
+    <p class="fredoka" style="font-weight:500" data-field="tanggal"></p>
+    <p class="kepada">Kepada Yth.</p>
+    <p class="nama-tamu" data-field="tamu">Bapak/Ibu/Saudara/i</p>
+    <button class="btn" data-buka type="button">✉️ Buka Undangan</button>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="mentari"></div>
+    <div class="awan melayang" style="top:60px;left:-10px"></div>
+    <div class="awan melayang" style="top:230px;right:-30px;transform:scale(.75);animation-delay:-5s"></div>
+    <svg class="bintang" style="top:150px;left:40px;width:24px;height:24px"><use href="#bintang"/></svg>
+    <svg class="bintang" style="top:300px;right:50px;width:18px;height:18px;animation-delay:-1.2s"><use href="#bintang"/></svg>
+    <p class="stiker reveal" style="position:relative;z-index:1;margin-bottom:16px">Tasyakuran Khitanan</p>
+    <div class="foto-wrap reveal"><img data-foto="../" alt=""><span class="inisial" data-field="inisial">E</span></div>
+    <p class="nama reveal" data-field="namaPanggilan"></p>
+    <span class="pita reveal" data-field="tanggal"></span>
+    <svg class="bukit"><use href="#bukit"/></svg>
+  </section>
+
+  <!-- ============ SALAM ============ -->
+  <section>
+    <div class="kotak reveal">
+      <p style="font:1.5rem 'Amiri',serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="fredoka" style="font-weight:600;margin:10px 0">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="lead">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengadakan tasyakuran khitanan putra kami:</p>
+      <p class="fredoka" style="font:700 1.6rem 'Fredoka',sans-serif;margin:14px 0 4px;color:#2a7dc0" data-field="namaLengkap"></p>
+      <p class="lead" data-field="anakKe"></p>
+      <p class="ortu" data-field="ayah"></p>
+      <span class="dan">&amp;</span>
+      <p class="ortu" data-field="ibu"></p>
+    </div>
+  </section>
+
+  <!-- ============ KUTIPAN ============ -->
+  <section>
+    <div class="kotak kuning reveal" style="transform:rotate(1deg)">
+      <svg width="34" height="34" style="color:#fff"><use href="#bintang"/></svg>
+      <p class="kutipan" data-field="kutipan"></p>
+      <p class="sumber" data-field="kutipanSumber"></p>
+    </div>
+  </section>
+
+  <!-- ============ ACARA ============ -->
+  <section id="acara">
+    <h2 class="judul reveal">📅 Waktu &amp; Tempat</h2>
+    <div data-list="acara"></div>
+    <p class="reveal" style="margin-top:24px"><a class="btn btn-garis" data-link="kalender">+ Simpan ke Kalender</a></p>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section>
+    <h2 class="judul reveal">⏳ Hitung Mundur</h2>
+    <div class="countdown reveal" data-countdown>
+      <div><b data-cd="hari">00</b><span>Hari</span></div>
+      <div><b data-cd="jam">00</b><span>Jam</span></div>
+      <div><b data-cd="menit">00</b><span>Menit</span></div>
+      <div><b data-cd="detik">00</b><span>Detik</span></div>
+    </div>
+    <p class="lead reveal fredoka" style="font-weight:500" data-field="doa"></p>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section data-section="rsvp">
+    <h2 class="judul reveal">💌 Konfirmasi Kehadiran</h2>
+    <div class="kotak reveal">
+      <form id="rsvp">
+        <label>Nama<input name="nama" placeholder="Nama Anda" required></label>
+        <label>Kehadiran
+          <select name="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
+        </label>
+        <label data-jumlah>Jumlah Tamu
+          <select name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label>Ucapan &amp; Doa<textarea name="ucapan" placeholder="Tuliskan doa terbaik Anda…"></textarea></label>
+        <button class="btn" type="submit">Kirim via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ HADIAH ============ -->
+  <section data-section="hadiah">
+    <h2 class="judul reveal">🎁 Tanda Kasih</h2>
+    <p class="lead reveal">Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Namun apabila hendak memberikan tanda kasih, dapat melalui:</p>
+    <div data-list="rekening"></div>
+  </section>
+
+  <!-- ============ PENUTUP ============ -->
+  <section style="padding-bottom:150px">
+    <div class="kotak reveal">
+      <p class="lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <p class="fredoka" style="font-weight:600;margin:14px 0">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p style="font-size:.88rem">Kami yang berbahagia,</p>
+      <p class="ortu">Keluarga <span data-field="orangTua"></span></p>
+    </div>
+    <svg class="bukit"><use href="#bukit"/></svg>
+  </section>
+  <footer>Terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i ⭐</footer>
+</main>
+
+<button class="musik" data-musik="../" type="button" aria-label="Putar / jeda musik">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+
+<script src="../config.js"></script>
+<script src="../shared.js"></script>
+</body>
+</html>

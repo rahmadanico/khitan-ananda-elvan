@@ -1,0 +1,57 @@
+/* =============================================================
+   DATA UNDANGAN — cukup ubah file ini saja.
+   Semua desain (desain-1, desain-2, desain-3) membaca data dari sini.
+   ============================================================= */
+window.UNDANGAN = {
+  // ---- Data anak ----
+  namaPanggilan: "Elvan",
+  namaLengkap: "Ahmad Elvan Syahreza",
+  anakKe: "Putra pertama dari",
+  foto: "",                               // opsional, contoh: "assets/foto-elvan.jpg" (kosongkan = pakai inisial)
+
+  // ---- Orang tua ----
+  ayah: "Bapak Rahmat Ibrahim, S.E.",
+  ibu: "Ibu Siti Rohimah",
+
+  // ---- Acara (boleh lebih dari satu) ----
+  // Format tanggal: "YYYY-MM-DDTHH:MM:SS+07:00"  (+07:00 = WIB, +08:00 = WITA, +09:00 = WIT)
+  // "selesai" boleh dikosongkan ("") -> akan tertulis "s.d. Selesai"
+  acara: [
+    {
+      judul: "Tasyakuran Khitanan",
+      mulai: "2027-01-03T09:00:00+07:00",
+      selesai: "2027-01-03T17:00:00+07:00",
+      tempat: "Jl. Semangka III No. 2C",
+      alamat: "Jalan Semangka III No. 2C, RT.16/RW.9, Kel. Jatipulo, Kec. Palmerah, Jakarta Barat 11430",
+      maps: "https://www.google.com/maps/search/?api=1&query=Jl.+Semangka+III+No.+2C+Jatipulo+Palmerah+Jakarta+Barat+11430"   // ganti dengan link share location jika ada
+    }
+  ],
+  zonaWaktu: "Asia/Jakarta",              // Asia/Jakarta (WIB), Asia/Makassar (WITA), Asia/Jayapura (WIT)
+  labelZona: "WIB",
+  tanggalHijriah: "",                     // opsional, isi manual jika hasil otomatis kurang tepat. Contoh: "8 Rajab 1448 H"
+
+  // ---- Konfirmasi kehadiran (RSVP) lewat WhatsApp ----
+  // Format internasional tanpa "+" dan tanpa spasi. Kosongkan ("") untuk menyembunyikan bagian RSVP.
+  whatsapp: "62895332936522",
+
+  // ---- Amplop digital (opsional) ----
+  // Kosongkan array ( rekening: [] ) untuk menyembunyikan bagian ini.
+  rekening: [
+    { bank: "Bank Mandiri", nomor: "1210010476459", nama: "Rahmat Ibrahim" }
+  ],
+
+  // ---- Alamat kirim kado fisik (opsional, kosongkan "" untuk menyembunyikan) ----
+  alamatKado: "Jalan Semangka III No. 2C, RT.16/RW.9, Kel. Jatipulo, Kec. Palmerah, Jakarta Barat 11430",
+  penerimaKado: "Rahmat Ibrahim",
+
+  // ---- Musik latar (opsional) ----
+  // Taruh file mp3 di folder assets lalu isi, contoh: "assets/musik.mp3". Kosongkan untuk tanpa musik.
+  musik: "",
+
+  // ---- Teks ----
+  kutipan: {
+    teks: "“Fitrah itu ada lima: khitan, mencukur bulu kemaluan, mencukur kumis, memotong kuku, dan mencabut bulu ketiak.”",
+    sumber: "HR. Bukhari & Muslim"
+  },
+  doa: "Semoga Allah SWT menjadikannya anak yang shalih, berbakti kepada orang tua, serta berguna bagi agama, nusa, dan bangsa. Aamiin."
+};

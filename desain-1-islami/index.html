@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Tasyakuran Khitanan</title>
+<meta name="description" content="Undangan digital tasyakuran khitanan">
+<meta property="og:title" content="Undangan Tasyakuran Khitanan">
+<meta property="og:description" content="Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i">
+<meta name="theme-color" content="#0b2e24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hijau:#0b2e24; --hijau2:#124a3a; --hijau3:#1b5e4a;
+    --emas:#d4af5f; --emas2:#f1d99a; --krem:#f7f1e3;
+    --pola:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af5f' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Lato",sans-serif;color:var(--krem);background:#06201a var(--pola);line-height:1.7;-webkit-font-smoothing:antialiased}
+  body:not(.terbuka){overflow:hidden;height:100vh}
+  .arab{font-family:"Amiri",serif;direction:rtl}
+  .cinzel{font-family:"Cinzel",serif;letter-spacing:.18em;text-transform:uppercase}
+  .serif{font-family:"Cormorant Garamond",serif}
+  .emas{color:var(--emas)}
+  .gold-text{background:linear-gradient(180deg,var(--emas2),var(--emas) 55%,#a8833a);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- Cover ---------- */
+  .cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(ellipse at top,var(--hijau3),var(--hijau) 70%) ,var(--hijau);
+    transition:transform 1s cubic-bezier(.7,0,.3,1),opacity 1s}
+  .cover::before{content:"";position:absolute;inset:0;background:var(--pola);opacity:.9}
+  body.terbuka .cover{transform:translateY(-100%);opacity:.6;pointer-events:none}
+  .lengkung{position:relative;width:min(360px,100%);padding:70px 28px 40px;text-align:center;
+    border:1.5px solid var(--emas);border-radius:200px 200px 14px 14px;background:rgba(6,32,26,.55);backdrop-filter:blur(2px)}
+  .lengkung::after{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,95,.45);border-radius:192px 192px 8px 8px;pointer-events:none}
+  .bulan{width:54px;height:54px;color:var(--emas);margin:0 auto 18px;display:block;filter:drop-shadow(0 0 12px rgba(241,217,154,.5))}
+  .cover .judul-kecil{font-size:.72rem;color:var(--emas2)}
+  .cover h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:3.1rem;line-height:1.1;margin:10px 0 6px}
+  .cover .tgl{font-size:.85rem;letter-spacing:.2em;color:var(--emas2)}
+  .kepada{margin-top:26px;font-size:.85rem;opacity:.85}
+  .nama-tamu{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;margin:4px 0 22px;color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:999px;border:1px solid var(--emas);
+    background:linear-gradient(180deg,var(--emas2),var(--emas));color:var(--hijau);font:700 .82rem "Lato",sans-serif;letter-spacing:.06em;
+    text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,95,.35)}
+  .btn-garis{background:transparent;color:var(--emas2)}
+  .btn-kecil{padding:7px 16px;font-size:.75rem}
+
+  .lentera{position:absolute;top:0;width:34px;color:var(--emas);transform-origin:top center;animation:ayun 4s ease-in-out infinite}
+  .lentera.l1{left:12%}.lentera.l2{right:12%;animation-delay:-2s;width:28px}
+  .lentera.l3{left:28%;width:22px;animation-delay:-1s;opacity:.7}
+  @keyframes ayun{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+  /* ---------- Konten ---------- */
+  main{max-width:480px;margin:0 auto;background:var(--hijau);box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+  section{position:relative;padding:72px 30px;text-align:center}
+  section:nth-of-type(even){background:var(--hijau2)}
+  section::before{content:"";position:absolute;inset:0;background:var(--pola);opacity:.6;pointer-events:none}
+  section>*{position:relative}
+  .pemisah{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--emas);margin:18px auto}
+  .pemisah::before,.pemisah::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--emas))}
+  .pemisah::after{transform:scaleX(-1)}
+  h2{font-family:"Cinzel",serif;font-weight:700;letter-spacing:.14em;font-size:1.15rem;color:var(--emas);text-transform:uppercase}
+  p.lead{font-size:.95rem;opacity:.92}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .bismillah{font-size:2rem;color:var(--emas2);line-height:1.6}
+  .foto-wrap{width:190px;height:240px;margin:26px auto;border-radius:100px 100px 10px 10px;border:2px solid var(--emas);padding:6px;position:relative}
+  .foto-wrap img,.foto-wrap .inisial{width:100%;height:100%;border-radius:94px 94px 6px 6px;object-fit:cover;display:block}
+  .foto-wrap .inisial{display:flex;align-items:center;justify-content:center;font:600 6rem "Cormorant Garamond",serif;
+    background:radial-gradient(circle at 50% 35%,var(--hijau3),var(--hijau));color:var(--emas2)}
+  .foto-wrap.ada-foto .inisial{display:none}
+  .nama-besar{font-family:"Cormorant Garamond",serif;font-size:2.6rem;font-weight:600;line-height:1.15}
+  .ortu{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;color:var(--emas2);margin-top:4px}
+
+  .kutipan{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;line-height:1.55}
+  .sumber{margin-top:10px;font-size:.8rem;letter-spacing:.2em;color:var(--emas);text-transform:uppercase}
+
+  .acara-item{margin-top:28px;padding:34px 24px;border:1px solid rgba(212,175,95,.55);border-radius:120px 120px 12px 12px;background:rgba(6,32,26,.45)}
+  .acara-judul{font-family:"Cinzel",serif;color:var(--emas2);font-size:1.05rem;letter-spacing:.12em;margin-bottom:12px}
+  .acara-tanggal{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:600}
+  .acara-jam{color:var(--emas2);margin-bottom:12px}
+  .acara-tempat{font-size:.9rem;opacity:.9;margin-bottom:18px}
+
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+  .countdown div{padding:14px 4px;border:1px solid var(--emas);border-radius:40px 40px 8px 8px;background:rgba(6,32,26,.5)}
+  .countdown b{display:block;font:600 2rem "Cormorant Garamond",serif;color:var(--emas2);line-height:1.1}
+  .countdown span{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+
+  form{margin-top:24px;text-align:left;display:grid;gap:14px}
+  label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--emas2)}
+  input,select,textarea{width:100%;margin-top:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(212,175,95,.5);
+    background:rgba(6,32,26,.6);color:var(--krem);font:inherit;font-size:.95rem}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);outline-offset:1px}
+  textarea{min-height:96px;resize:vertical}
+  form .btn{justify-content:center;margin-top:6px}
+
+  .rek-item{margin-top:18px;padding:22px;border:1px dashed var(--emas);border-radius:14px;background:rgba(6,32,26,.45)}
+  .rek-bank{font-family:"Cinzel",serif;letter-spacing:.15em;color:var(--emas)}
+  .rek-nomor{font:600 1.6rem "Cormorant Garamond",serif;letter-spacing:.06em}
+  .rek-alamat{font-family:"Cormorant Garamond",serif;font-size:1.15rem;line-height:1.45;margin:6px 0}
+  .rek-nama{font-size:.85rem;opacity:.85;margin-bottom:12px}
+
+  footer{padding:40px 20px 90px;text-align:center;font-size:.75rem;opacity:.6;background:#06201a}
+
+  .musik{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--emas);
+    background:var(--hijau);color:var(--emas);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+  .musik.main svg{animation:putar 3s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
+  body:not(.terbuka) .musik{display:none}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.tampil{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <svg class="lentera l1" viewBox="0 0 40 130" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="44" stroke="currentColor"/><path d="M13 44h14l5 8H8z" fill="currentColor"/><path d="M9 52h22c4 11 4 28 0 38H9c-4-10-4-27 0-38z" fill="rgba(6,32,26,.6)" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="71" r="6" fill="#ffd77a" opacity=".85"/><path d="M8 90h24l-5 8H13z" fill="currentColor"/><path d="M20 98v8" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="lentera l2" viewBox="0 0 40 130" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="60" stroke="currentColor"/><path d="M13 60h14l5 8H8z" fill="currentColor"/><path d="M9 68h22c4 11 4 28 0 38H9c-4-10-4-27 0-38z" fill="rgba(6,32,26,.6)" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="87" r="6" fill="#ffd77a" opacity=".85"/><path d="M8 106h24l-5 8H13z" fill="currentColor"/></svg>
+  <svg class="lentera l3" viewBox="0 0 40 130" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="30" stroke="currentColor"/><path d="M13 30h14l5 8H8z" fill="currentColor"/><path d="M9 38h22c4 11 4 28 0 38H9c-4-10-4-27 0-38z" fill="rgba(6,32,26,.6)" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="57" r="6" fill="#ffd77a" opacity=".85"/><path d="M8 76h24l-5 8H13z" fill="currentColor"/></svg>
+
+  <div class="lengkung">
+    <svg class="bulan" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 6A27 27 0 1 0 58 50 22 22 0 1 1 36 6z" fill="currentColor"/><path d="M47 16l1.8 4.6 4.9.3-3.8 3.1 1.3 4.8-4.2-2.7-4.2 2.7 1.3-4.8-3.8-3.1 4.9-.3z" fill="currentColor"/></svg>
+    <p class="judul-kecil cinzel">Tasyakuran Khitanan</p>
+    <h1 class="gold-text" data-field="namaPanggilan">Elvan</h1>
+    <p class="tgl" data-field="tanggalAngka"></p>
+    <p class="kepada">Kepada Yth.</p>
+    <p class="nama-tamu" data-field="tamu">Bapak/Ibu/Saudara/i</p>
+    <button class="btn" data-buka type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg>
+      Buka Undangan
+    </button>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <p class="bismillah arab reveal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <div class="foto-wrap reveal">
+      <img data-foto="../" alt="">
+      <div class="inisial" data-field="inisial">E</div>
+    </div>
+    <p class="cinzel emas reveal" style="font-size:.75rem">Tasyakuran Khitanan</p>
+    <h1 class="nama-besar gold-text reveal" data-field="namaLengkap"></h1>
+    <div class="pemisah reveal">✦</div>
+    <p class="serif reveal" style="font-size:1.25rem"><span data-field="tanggal"></span></p>
+    <p class="emas reveal" style="font-size:.9rem" data-field="tanggalHijriah"></p>
+  </section>
+
+  <!-- ============ SALAM ============ -->
+  <section>
+    <p class="arab reveal" style="font-size:1.5rem;color:var(--emas2)">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <p class="serif reveal" style="font-style:italic;margin:6px 0 18px">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p class="lead reveal">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan tasyakuran khitanan putra kami:</p>
+    <h2 class="reveal" style="margin:24px 0 4px;font-size:1.4rem;letter-spacing:.06em;text-transform:none;font-family:'Cormorant Garamond',serif;color:#fff" data-field="namaLengkap"></h2>
+    <p class="lead reveal" data-field="anakKe"></p>
+    <p class="ortu reveal" data-field="ayah"></p>
+    <p class="reveal emas">&amp;</p>
+    <p class="ortu reveal" data-field="ibu"></p>
+  </section>
+
+  <!-- ============ HADITS ============ -->
+  <section>
+    <svg class="reveal" width="40" height="40" viewBox="0 0 64 64" style="color:var(--emas)" aria-hidden="true"><path d="M36 6A27 27 0 1 0 58 50 22 22 0 1 1 36 6z" fill="currentColor"/></svg>
+    <p class="kutipan reveal" data-field="kutipan"></p>
+    <p class="sumber reveal" data-field="kutipanSumber"></p>
+  </section>
+
+  <!-- ============ ACARA ============ -->
+  <section id="acara">
+    <h2 class="reveal">Waktu &amp; Tempat</h2>
+    <div class="pemisah reveal">✦</div>
+    <div data-list="acara"></div>
+    <p class="reveal" style="margin-top:22px"><a class="btn btn-garis" data-link="kalender">+ Simpan ke Kalender</a></p>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section>
+    <h2 class="reveal">Menuju Hari Bahagia</h2>
+    <div class="countdown reveal" data-countdown>
+      <div><b data-cd="hari">00</b><span>Hari</span></div>
+      <div><b data-cd="jam">00</b><span>Jam</span></div>
+      <div><b data-cd="menit">00</b><span>Menit</span></div>
+      <div><b data-cd="detik">00</b><span>Detik</span></div>
+    </div>
+    <p class="lead reveal" data-field="doa"></p>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section data-section="rsvp">
+    <h2 class="reveal">Konfirmasi Kehadiran</h2>
+    <div class="pemisah reveal">✦</div>
+    <p class="lead reveal">Mohon kesediaannya untuk mengonfirmasi kehadiran melalui WhatsApp.</p>
+    <form id="rsvp" class="reveal">
+      <label>Nama<input name="nama" placeholder="Nama Anda" required></label>
+      <label>Kehadiran
+        <select name="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
+      </label>
+      <label data-jumlah>Jumlah Tamu
+        <select name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label>Ucapan &amp; Doa<textarea name="ucapan" placeholder="Tuliskan doa terbaik Anda…"></textarea></label>
+      <button class="btn" type="submit">Kirim via WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- ============ HADIAH ============ -->
+  <section data-section="hadiah">
+    <h2 class="reveal">Tanda Kasih</h2>
+    <div class="pemisah reveal">✦</div>
+    <p class="lead reveal">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
+    <div data-list="rekening"></div>
+  </section>
+
+  <!-- ============ PENUTUP ============ -->
+  <section>
+    <p class="lead reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p class="serif reveal" style="font-style:italic;margin:18px 0">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <div class="pemisah reveal">✦</div>
+    <p class="reveal" style="font-size:.85rem;opacity:.85">Kami yang berbahagia,</p>
+    <p class="ortu reveal">Keluarga <span data-field="orangTua"></span></p>
+  </section>
+  <footer>Dibuat dengan penuh syukur · <span data-field="namaPanggilan"></span></footer>
+</main>
+
+<button class="musik" data-musik="../" type="button" aria-label="Putar / jeda musik">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+
+<script src="../config.js"></script>
+<script src="../shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilih Desain & Buat Link Undangan</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f5f1;--kartu:#fff;--teks:#1f2328;--redup:#62676d;--garis:#e3e1da;--aksen:#1b5e4a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--teks);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 20px 80px}
+  h1{font-size:1.8rem;letter-spacing:-.02em}
+  .sub{color:var(--redup);margin-top:4px}
+  h2{font-size:1.15rem;margin:48px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:28px}
+  .card{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .hp{position:relative;width:100%;aspect-ratio:9/17;border-radius:26px;overflow:hidden;border:8px solid #1f2328;background:#000}
+  .hp iframe{position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+  .card h3{font-size:1.05rem}
+  .card p{color:var(--redup);font-size:.9rem}
+  .aksi{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;border:1px solid var(--aksen);background:var(--aksen);color:#fff;
+    font:600 .85rem "Inter",sans-serif;text-decoration:none;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--aksen)}
+  .panel{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:22px}
+  .baris{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.baris{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px}
+  textarea,select,input{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;font:inherit;font-size:.92rem;background:#fff}
+  textarea{min-height:150px;resize:vertical}
+  .bantu{font-size:.8rem;color:var(--redup);margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.88rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--garis);vertical-align:top}
+  th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--redup)}
+  td.link{word-break:break-all;color:var(--redup);font-size:.8rem}
+  td.aksi-td{white-space:nowrap}
+  .kecil{padding:6px 10px;font-size:.78rem}
+  .kosong{color:var(--redup);font-size:.9rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Undangan Tasyakuran Khitanan</h1>
+  <p class="sub">Pilih desain, lalu buat link khusus untuk setiap tamu. Halaman ini untuk Anda (pengirim), bukan untuk tamu.</p>
+
+  <div class="grid" id="galeri"></div>
+
+  <h2>Buat link untuk tamu</h2>
+  <div class="panel">
+    <div class="baris">
+      <div>
+        <label for="nama">Nama tamu (satu nama per baris)</label>
+        <textarea id="nama" placeholder="Bapak Budi & Keluarga&#10;Ibu Ani&#10;Keluarga Besar RT 16"></textarea>
+      </div>
+      <div>
+        <label for="desain">Desain</label>
+        <select id="desain"></select>
+        <label for="pesan" style="margin-top:14px">Template pesan WhatsApp</label>
+        <textarea id="pesan" style="min-height:120px"></textarea>
+        <p class="bantu">{nama} dan {link} akan diganti otomatis.</p>
+      </div>
+    </div>
+    <div id="hasil"><p class="kosong">Ketik nama tamu untuk membuat link.</p></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+  var DESAIN = [
+    { dir: "desain-1-islami/",    nama: "1 · Islami Zamrud",   ket: "Hijau zamrud & emas, pola geometris, lentera bergoyang. Kesan sakral dan mewah." },
+    { dir: "desain-2-minimalis/", nama: "2 · Minimalis Sage",  ket: "Krem & hijau sage, ornamen daun garis, tipografi elegan. Kesan tenang dan modern." },
+    { dir: "desain-3-ceria/",     nama: "3 · Ceria Petualang", ket: "Biru langit, awan, bintang & bukit. Kesan riang dan ramah anak." }
+  ];
+  var C = window.UNDANGAN;
+  var base = location.href.split("?")[0].split("#")[0].replace(/index\.html$/, "");
+
+  document.getElementById("galeri").innerHTML = DESAIN.map(function (d) {
+    return '<div class="card"><div class="hp"><iframe src="' + d.dir + '" loading="lazy" title="' + d.nama + '" tabindex="-1"></iframe></div>' +
+      "<div><h3>" + d.nama + "</h3><p>" + d.ket + "</p></div>" +
+      '<div class="aksi"><a class="btn" href="' + d.dir + '" target="_blank">Lihat penuh</a>' +
+      '<a class="btn ghost" href="' + d.dir + '?to=Bapak%20Budi%20%26%20Keluarga" target="_blank">Contoh dengan nama tamu</a></div></div>';
+  }).join("");
+
+  var sel = document.getElementById("desain");
+  sel.innerHTML = DESAIN.map(function (d, i) { return '<option value="' + i + '">' + d.nama + "</option>"; }).join("");
+
+  var tglTeks = new Date(C.acara[0].mulai).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: C.zonaWaktu });
+  document.getElementById("pesan").value =
+    "Assalamu'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\n{nama}\n\n" +
+    "Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Tasyakuran Khitanan putra kami, " + C.namaLengkap +
+    ", pada " + tglTeks + ".\n\nInformasi lengkap acara dapat dilihat melalui tautan berikut:\n{link}\n\n" +
+    "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n" +
+    "Wassalamu'alaikum Warahmatullahi Wabarakatuh\n\nKami yang berbahagia,\n" + C.ayah + " & " + C.ibu;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function render() {
+    var names = document.getElementById("nama").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    var d = DESAIN[sel.value];
+    var tpl = document.getElementById("pesan").value;
+    var box = document.getElementById("hasil");
+    if (!names.length) { box.innerHTML = '<p class="kosong">Ketik nama tamu untuk membuat link.</p>'; return; }
+    box.innerHTML = "<table><thead><tr><th>Tamu</th><th>Link</th><th></th></tr></thead><tbody>" + names.map(function (n, i) {
+      var link = base + d.dir + "?to=" + encodeURIComponent(n);
+      var msg = tpl.split("{nama}").join(n).split("{link}").join(link);
+      return "<tr><td>" + esc(n) + '</td><td class="link">' + esc(link) + '</td><td class="aksi-td">' +
+        '<button class="btn ghost kecil" data-copy="' + esc(msg) + '">Salin pesan</button> ' +
+        '<a class="btn kecil" target="_blank" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Kirim WA</a></td></tr>';
+    }).join("") + "</tbody></table>";
+  }
+  ["nama", "pesan"].forEach(function (id) { document.getElementById(id).addEventListener("input", render); });
+  sel.addEventListener("change", render);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+      var o = b.textContent; b.textContent = "Tersalin ✓"; setTimeout(function () { b.textContent = o; }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
