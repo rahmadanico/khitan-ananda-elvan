@@ -34,6 +34,13 @@ Buka `config.js`, ganti nilainya, simpan. Semua desain ikut berubah.
   Musik mulai saat tamu menekan "Buka Undangan" dan otomatis dijeda saat tamu pindah aplikasi.
 - **Lokasi**: ganti `maps` dengan link "Bagikan" dari Google Maps
 
+## Setelah mengubah file
+
+GitHub Pages membuat browser menyimpan file `.js` hingga 10 menit. Setiap kali mengubah
+`config.js`, `shared.js`, atau `musik.js`, naikkan angka `?v=` pada tag `<script>` di
+`index.html` dan ketiga `desain-*/index.html` (misalnya `?v=2` menjadi `?v=3`) agar tamu
+langsung mendapat versi terbaru.
+
 ## Publikasi ke GitHub Pages
 
 1. Buat repository baru di GitHub (Public), misalnya `undangan-elvan`.
