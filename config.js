@@ -7,7 +7,7 @@ window.UNDANGAN = {
   namaPanggilan: "Elvan",
   namaLengkap: "Ahmad Elvan Syahreza",
   anakKe: "Putra pertama dari",
-  foto: "",                               // opsional, contoh: "assets/foto-elvan.jpg" (kosongkan = pakai inisial)
+  foto: "assets/Elvan.jpeg",              // kosongkan ("") untuk menampilkan inisial
 
   // ---- Orang tua ----
   ayah: "Bapak Rahmat Ibrahim, S.E.",
@@ -44,9 +44,15 @@ window.UNDANGAN = {
   alamatKado: "Jalan Semangka III No. 2C, RT.16/RW.9, Kel. Jatipulo, Kec. Palmerah, Jakarta Barat 11430",
   penerimaKado: "Rahmat Ibrahim",
 
-  // ---- Musik latar (opsional) ----
-  // Taruh file mp3 di folder assets lalu isi, contoh: "assets/musik.mp3". Kosongkan untuk tanpa musik.
-  musik: "",
+  // ---- Musik latar ----
+  // Per desain:  "otomatis" = instrumental orisinal bawaan (tanpa file)
+  //              "assets/nama-lagu.mp3" = lagu pilihan sendiri (taruh mp3 di folder assets)
+  //              "" = tanpa musik
+  musik: {
+    "desain-1-islami": "otomatis",      // nuansa Timur Tengah: oud + rebana
+    "desain-2-minimalis": "otomatis",   // piano tenang
+    "desain-3-ceria": "otomatis"        // marimba & ukulele riang
+  },
 
   // ---- Teks ----
   kutipan: {

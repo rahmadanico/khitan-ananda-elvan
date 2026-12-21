@@ -178,28 +178,52 @@
   }
 
   // ---------- Musik ----------
-  var audio = null;
+  // config.musik bisa berupa teks (berlaku untuk semua desain) atau objek per desain:
+  //   "otomatis" = instrumental bawaan (musik.js), "assets/x.mp3" = file sendiri, "" = tanpa musik
+  var desain = document.body.getAttribute("data-desain") || "";
+  var mc = C.musik;
+  var src = typeof mc === "string" ? mc : (mc && (mc[desain] != null ? mc[desain] : mc.semua)) || "";
   var btnMusik = $$("[data-musik]");
-  if (C.musik) {
-    audio = new Audio(btnMusik[0] ? (btnMusik[0].getAttribute("data-musik") || "") + C.musik : C.musik);
+  var pemutar = null;
+  var ui = function (on) { btnMusik.forEach(function (b) { b.classList.toggle("main", on); }); };
+  if (src === "otomatis") {
+    if (window.MusikSintetis) pemutar = window.MusikSintetis(document.body.getAttribute("data-gaya") || "");
+  } else if (src) {
+    var audio = new Audio((btnMusik[0] ? btnMusik[0].getAttribute("data-musik") || "" : "") + src);
     audio.loop = true;
+    pemutar = {
+      play: function () { return audio.play(); },
+      pause: function () { audio.pause(); },
+      get paused() { return audio.paused; }
+    };
+  }
+  var putar = function () {
+    if (!pemutar) return;
+    ui(true);
+    Promise.resolve(pemutar.play()).catch(function () { ui(false); });
+  };
+  var jeda = function () { if (pemutar) { pemutar.pause(); ui(false); } };
+  if (pemutar) {
     btnMusik.forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (audio.paused) audio.play(); else audio.pause();
-      });
+      b.addEventListener("click", function () { if (pemutar.paused) putar(); else jeda(); });
     });
-    audio.addEventListener("play", function () { btnMusik.forEach(function (b) { b.classList.add("main"); }); });
-    audio.addEventListener("pause", function () { btnMusik.forEach(function (b) { b.classList.remove("main"); }); });
+    // jeda otomatis saat tamu pindah aplikasi/tab, lanjut saat kembali
+    var dijedaOtomatis = false;
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !pemutar.paused) { dijedaOtomatis = true; jeda(); }
+      else if (!document.hidden && dijedaOtomatis) { dijedaOtomatis = false; putar(); }
+    });
   } else {
     btnMusik.forEach(function (b) { b.remove(); });
   }
+  window.__pemutarMusik = pemutar;
 
   // ---------- Buka undangan ----------
   $$("[data-buka]").forEach(function (b) {
     b.addEventListener("click", function () {
       document.body.classList.add("terbuka");
       window.scrollTo(0, 0);
-      if (audio) audio.play().catch(function () {});
+      putar();
     });
   });
 

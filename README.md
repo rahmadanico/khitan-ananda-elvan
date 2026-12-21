@@ -12,6 +12,7 @@ Undangan digital statis (HTML/CSS/JS murni, tanpa build) yang siap dipasang di *
 | `desain-3-ceria/` | Desain 3 — Ceria Petualang (biru langit, ramah anak) |
 | `config.js` | **Semua data undangan** (nama, tanggal, lokasi, rekening, WA). Cukup ubah file ini. |
 | `shared.js` | Logika bersama (nama tamu, hitung mundur, RSVP, salin rekening, musik) |
+| `musik.js` | Instrumental orisinal per desain, dimainkan browser (tanpa file mp3) |
 | `assets/` | Tempat foto & musik (opsional) |
 
 ## Fitur
@@ -21,14 +22,16 @@ Undangan digital statis (HTML/CSS/JS murni, tanpa build) yang siap dipasang di *
 - Tombol Google Maps & simpan ke Google Calendar
 - Konfirmasi kehadiran (RSVP) langsung ke WhatsApp tuan rumah
 - Amplop digital + alamat kirim kado, dengan tombol salin
-- Foto anak & musik latar (opsional)
+- Foto anak & musik latar berbeda di tiap desain (instrumental orisinal, bisa diganti mp3 sendiri)
 
 ## Mengubah data
 
 Buka `config.js`, ganti nilainya, simpan. Semua desain ikut berubah.
 
-- **Foto**: taruh file di `assets/` lalu isi `foto: "assets/foto-elvan.jpg"`
-- **Musik**: taruh mp3 di `assets/` lalu isi `musik: "assets/musik.mp3"`
+- **Foto**: taruh file di `assets/` lalu isi `foto: "assets/Elvan.jpeg"`
+- **Musik**: di bagian `musik`, tiap desain bisa diisi `"otomatis"` (instrumental bawaan),
+  `"assets/nama-lagu.mp3"` (lagu sendiri, taruh di `assets/`), atau `""` (tanpa musik).
+  Musik mulai saat tamu menekan "Buka Undangan" dan otomatis dijeda saat tamu pindah aplikasi.
 - **Lokasi**: ganti `maps` dengan link "Bagikan" dari Google Maps
 
 ## Publikasi ke GitHub Pages
