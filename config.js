@@ -56,8 +56,8 @@ window.UNDANGAN = {
 
   // ---- Teks ----
   kutipan: {
-    teks: "“Fitrah itu ada lima: khitan, mencukur bulu kemaluan, mencukur kumis, memotong kuku, dan mencabut bulu ketiak.”",
-    sumber: "HR. Bukhari & Muslim"
+    teks: "“Berkhitanlah, sesungguhnya khitan itu dapat menjadikan wajah lebih cerah dan menambah kebahagiaan dalam keluarga.”",
+    sumber: "HR. Ummu ‘Athiyah"
   },
   doa: "Semoga Allah SWT menjadikannya anak yang shalih, berbakti kepada orang tua, serta berguna bagi agama, nusa, dan bangsa. Aamiin."
 };
